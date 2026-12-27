@@ -285,6 +285,7 @@
         <button id="sliderPrevious" type="button" aria-label="Previous photo">←</button>
         <span class="slider-status" id="sliderStatus" aria-live="polite">1 / 12</span>
         <button id="sliderNext" type="button" aria-label="Next photo">→</button>
+        <button id="sliderToggle" type="button" aria-label="Pause automatic slideshow" aria-pressed="true">Ⅱ</button>
       </div>
     </section>
 
@@ -558,9 +559,13 @@
   <script>
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
+    const photoSlider = document.getElementById("photoSlider");
     const slides = Array.from(document.querySelectorAll(".slider-slide"));
     const sliderStatus = document.getElementById("sliderStatus");
+    const sliderToggle = document.getElementById("sliderToggle");
     let activeSlide = 0;
+    let rotationTimer;
+    let isPlaying = false;
 
     function showSlide(index) {
       activeSlide = (index + slides.length) % slides.length;
@@ -570,13 +575,38 @@
       sliderStatus.textContent = `${activeSlide + 1} / ${slides.length}`;
     }
 
+    function setSlideshowPlaying(shouldPlay) {
+      isPlaying = shouldPlay;
+      window.clearInterval(rotationTimer);
+      rotationTimer = isPlaying
+        ? window.setInterval(() => showSlide(activeSlide + 1), 7000)
+        : undefined;
+      sliderToggle.setAttribute("aria-pressed", String(isPlaying));
+      sliderToggle.setAttribute(
+        "aria-label",
+        isPlaying ? "Pause automatic slideshow" : "Start automatic slideshow"
+      );
+      sliderToggle.textContent = isPlaying ? "Ⅱ" : "▶";
+    }
+
+    photoSlider.addEventListener("mouseenter", () => setSlideshowPlaying(false));
+    photoSlider.addEventListener("focusin", () => setSlideshowPlaying(false));
+
     document.getElementById("sliderPrevious").addEventListener("click", () => {
+      setSlideshowPlaying(false);
       showSlide(activeSlide - 1);
     });
 
     document.getElementById("sliderNext").addEventListener("click", () => {
+      setSlideshowPlaying(false);
       showSlide(activeSlide + 1);
     });
+
+    sliderToggle.addEventListener("click", () => {
+      setSlideshowPlaying(!isPlaying);
+    });
+
+    setSlideshowPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     menuButton.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
