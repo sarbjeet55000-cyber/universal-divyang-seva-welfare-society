@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f9fd">
+  <meta name="description" content="Universal Divyang Seva Welfare Society works alongside persons with disabilities, families, and communities to build a more inclusive world.">
+  <title>Universal Divyang Seva Welfare Society | A world where every person is able</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #183447;
+      --muted: #526b7a;
+      --paper: #f2f9fd;
+      --white: #fff;
+      --green: #1683b5;
+      --green-dark: #12577c;
+      --lime: #cceeff;
+      --line: #dceaf2;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; }
+    a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .2em; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button, input, select, textarea { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #d27b32; outline-offset: 3px;
+    }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .skip-link { position: fixed; z-index: 20; top: 10px; left: 10px; padding: 10px 14px; transform: translateY(-160%); border-radius: 4px; background: var(--ink); color: white; }
+    .skip-link:focus { transform: translateY(0); }
+
+    .topline { padding: 7px 0; background: var(--green-dark); color: white; font-size: 12px; }
+    .topline .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .topline p { margin: 0; }
+    .topline a { color: white; font-weight: 600; }
+    header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgba(29,48,45,.08); background: rgba(246,247,242,.96); backdrop-filter: blur(12px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; color: var(--ink); font-weight: 750; line-height: 1.1; text-decoration: none; }
+    .brand-mark { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; }
+    .brand-name { max-width: 216px; font-size: 14px; letter-spacing: -.15px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 29px); }
+    .nav-links a { color: #435650; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
+    .button { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 17px; border: 1px solid transparent; border-radius: 4px; background: var(--green); color: white; font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
+    .button:hover { transform: translateY(-1px); background: var(--green-dark); }
+    .button-outline { border-color: #b7d2e1; background: transparent; color: var(--green-dark); }
+    .button-outline:hover { background: #e4f3fa; color: var(--green-dark); }
+    .menu-button { display: none; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--ink); width: 44px; height: 44px; cursor: pointer; }
+
+    .photo-slider { position: relative; overflow: hidden; background: #123b55; }
+    .slider-slide { margin: 0; }
+    .slider-slide[hidden] { display: none; }
+    .slider-slide img { width: 100%; height: clamp(250px, 36vw, 460px); object-fit: cover; object-position: center; }
+    .slider-slide:first-child img { object-position: center 45%; }
+    .slider-controls { position: absolute; right: max(24px, calc((100% - 1160px) / 2)); bottom: 20px; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 5px; background: rgba(14, 43, 62, .86); color: white; }
+    .slider-controls button { min-width: 40px; min-height: 40px; border: 1px solid rgba(255,255,255,.55); border-radius: 3px; background: transparent; color: white; cursor: pointer; }
+    .slider-controls button:hover { background: rgba(255,255,255,.16); }
+    .slider-status { min-width: 54px; font-size: 12px; text-align: center; }
+
+    .hero { position: relative; overflow: hidden; background: #e4f4fb; }
+    .hero::after { position: absolute; top: -150px; right: 30%; width: 460px; height: 460px; border: 1px solid rgba(22,131,181,.14); border-radius: 50%; content: ""; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; min-height: 575px; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 45px; padding-block: 62px; }
+    .eyebrow { margin: 0 0 13px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.9px; }
+    h1 { max-width: 620px; margin: 0; font-size: clamp(45px, 6vw, 74px); line-height: 1.02; }
+    h1 em { color: var(--green); font-weight: 500; }
+    .hero-copy { max-width: 510px; margin: 20px 0 0; color: #4d6676; font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 27px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 26px; color: #4b6575; font-size: 12px; }
+    .hero-note span { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--green-dark); font-weight: 800; }
+    .hero-visual { position: relative; padding: 10px 22px 20px 10px; }
+    .hero-photo { width: 100%; height: 400px; object-fit: cover; border-radius: 48% 48% 5px 5px; background: #c6e4f2; }
+    .hero-stamp { position: absolute; right: 0; bottom: 1px; width: 138px; height: 138px; display: grid; place-content: center; border: 8px solid #e4f4fb; border-radius: 50%; background: var(--lime); color: var(--green-dark); text-align: center; transform: rotate(7deg); }
+    .hero-stamp strong { font-family: var(--serif); font-size: 25px; font-weight: 500; line-height: 1.05; }
+    .hero-stamp span { margin-top: 5px; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+
+    .welcome-strip { position: relative; z-index: 2; margin-top: -1px; background: var(--green); color: white; }
+    .welcome-inner { min-height: 95px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
+    .welcome-inner p { margin: 0; font-family: var(--serif); font-size: clamp(20px, 2.8vw, 28px); }
+    .welcome-inner span { color: #d9edf6; font-size: 12px; }
+
+    .stories { background: #fff; }
+    .stories-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 30px; }
+    .stories-head .section-head { margin: 0; }
+    .stories-head-note { max-width: 290px; margin: 0 0 3px; color: var(--muted); font-size: 12px; }
+    .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .story-card { overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+    .story-photo { width: 100%; height: 205px; object-fit: cover; background: #d5eaf4; }
+    .story-body { padding: 18px; }
+    .story-icon { width: 39px; height: 39px; display: inline-grid; place-items: center; vertical-align: middle; border-radius: 12px 12px 12px 3px; background: #dff3fc; color: var(--green-dark); }
+    .story-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .story-tag { margin: 0 0 8px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 1.15px; text-transform: uppercase; }
+    .story-body h3 { margin: 10px 0 6px; font-family: var(--serif); font-size: 21px; font-weight: 500; line-height: 1.25; }
+    .story-body > p:last-child { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+    .section { padding-block: 82px; }
+    .section-head { max-width: 670px; margin-bottom: 30px; }
+    .section-head h2, .about-copy h2, .contact-copy h2 { margin: 0; font-size: clamp(33px, 4vw, 48px); line-height: 1.12; }
+    .section-head > p:last-child { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+    .program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .program-card { min-height: 233px; padding: 23px; border: 1px solid var(--line); border-radius: 5px; background: white; }
+    .program-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px 13px 13px 4px; background: #e1f3fb; color: var(--green-dark); font-size: 20px; }
+    .program-card h3 { margin: 15px 0 7px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .program-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .program-card a { display: inline-block; margin-top: 13px; color: var(--green-dark); font-size: 12px; font-weight: 700; }
+
+    .about { background: #fff; }
+    .about-inner { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(35px, 7vw, 85px); }
+    .about-visual { position: relative; }
+    .about-photo { width: 100%; height: 420px; object-fit: cover; border-radius: 5px 90px 5px 5px; background: #d5eaf4; }
+    .about-label { position: absolute; right: -14px; bottom: 19px; max-width: 210px; padding: 17px 19px; border-radius: 4px; background: var(--green); color: white; font-family: var(--serif); font-size: 18px; line-height: 1.3; }
+    .about-copy .eyebrow { margin-bottom: 11px; }
+    .about-copy > p:not(.eyebrow) { margin: 17px 0 0; color: var(--muted); font-size: 14px; }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin: 22px 0 25px; padding: 0; list-style: none; }
+    .values li { display: flex; gap: 9px; align-items: baseline; color: #425750; font-size: 13px; font-weight: 600; }
+    .values li::before { color: var(--green); content: "✓"; font-weight: 800; }
+
+    .impact { background: var(--green-dark); color: white; }
+    .impact-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
+    .impact h2 { margin: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; }
+    .impact p { max-width: 540px; margin: 13px 0 0; color: #d7eaf3; font-size: 14px; }
+    .impact-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .impact-value { min-height: 105px; padding: 17px; border: 1px solid rgba(255,255,255,.25); border-radius: 4px; }
+    .impact-value strong { display: block; color: var(--lime); font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .impact-value span { display: block; margin-top: 2px; color: #d7eaf3; font-size: 11px; }
+
+    .get-involved { background: #eaf5fa; }
+    .involved-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .involved-card { padding: 24px; border-radius: 4px; background: white; }
+    .involved-card h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .involved-card p { min-height: 67px; margin: 9px 0 17px; color: var(--muted); font-size: 13px; }
+
+    .contact { background: white; }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px, 8vw, 100px); }
+    .contact-copy > p:not(.eyebrow) { color: var(--muted); font-size: 14px; }
+    .contact-detail { margin-top: 22px; }
+    .contact-detail strong { display: block; color: var(--green-dark); font-size: 12px; }
+    .contact-detail span { color: var(--muted); font-size: 13px; }
+    .contact-form { padding: 24px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; margin-bottom: 6px; color: #294d62; font-size: 12px; font-weight: 700; }
+    .form-row input, .form-row select, .form-row textarea { width: 100%; min-height: 44px; padding: 10px 11px; border: 1px solid #c5dbe7; border-radius: 3px; background: white; color: var(--ink); }
+    .form-row textarea { min-height: 100px; resize: vertical; }
+    .form-note, .form-status { color: var(--muted); font-size: 11px; }
+    .form-status { min-height: 20px; margin-bottom: 0; }
+
+    footer { padding-block: 33px; background: #123b55; color: white; }
+    .footer-main { display: flex; align-items: start; justify-content: space-between; gap: 25px; }
+    .footer-brand { color: white; }
+    .footer-brand .brand-mark { background: var(--lime); color: var(--green-dark); }
+    .footer-brand .brand-name { color: white; }
+    .footer-copy { max-width: 330px; margin: 13px 0 0; color: #d3e6f0; font-size: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 21px; }
+    .footer-links a { color: #e2f1f8; font-size: 12px; }
+    .footer-bottom { margin-top: 25px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.19); color: #d3e6f0; font-size: 11px; }
+
+    @media (max-width: 900px) {
+      .nav { gap: 15px; }
+      .brand-name { max-width: 180px; font-size: 12px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 12px; }
+      .hero-inner { min-height: 515px; gap: 25px; }
+      .hero-photo { height: 355px; }
+      .program-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-card:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 34px, 1160px); }
+      .topline .wrap { justify-content: center; }
+      .topline p:last-child { display: none; }
+      .nav { min-height: 70px; }
+      .brand-name { max-width: 205px; }
+      .menu-button { display: block; flex: 0 0 auto; }
+      .nav-links { position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none; padding: 8px 20px 17px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links a { padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; }
+      .nav > .button { display: none; }
+      .hero::after { top: 330px; right: -220px; width: 350px; height: 350px; }
+      .hero-inner { min-height: auto; grid-template-columns: 1fr; gap: 19px; padding-block: 46px 38px; }
+      h1 { font-size: clamp(45px, 12vw, 64px); }
+      .hero-copy { font-size: 15px; }
+      .hero-visual { max-width: 460px; padding: 0 17px 14px 0; }
+      .hero-photo { height: 260px; border-radius: 44% 44% 4px 4px; }
+      .hero-stamp { width: 105px; height: 105px; border-width: 6px; }
+      .hero-stamp strong { font-size: 20px; }
+      .hero-stamp span { font-size: 8px; }
+      .welcome-inner { min-height: 105px; grid-template-columns: 1fr; gap: 2px; padding-block: 18px; }
+      .welcome-inner span { font-size: 11px; }
+      .section { padding-block: 60px; }
+      .stories-head { align-items: start; flex-direction: column; gap: 10px; }
+      .stories-head-note { max-width: 100%; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-card:first-child { grid-column: auto; }
+      .story-photo { height: 220px; }
+      .program-grid, .involved-grid { grid-template-columns: 1fr; }
+      .program-card { min-height: auto; }
+      .about-inner, .impact-inner, .contact-inner { grid-template-columns: 1fr; gap: 30px; }
+      .about-photo { height: 290px; }
+      .about-label { right: 0; max-width: 185px; padding: 13px 15px; font-size: 16px; }
+      .impact-values { gap: 8px; }
+      .impact-value { min-height: 100px; padding: 13px; }
+      .impact-value strong { font-size: 19px; }
+      .values { gap: 10px; }
+      .involved-card p { min-height: 0; }
+      .contact-form { padding: 18px; }
+      .footer-main { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="topline">
+    <div class="wrap">
+      <p>Inclusion begins when everyone belongs.</p>
+      <p><a href="#contact">Need support? Get in touch&nbsp; →</a></p>
+    </div>
+  </div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Universal Divyang Seva Welfare Society home">
+        <img class="brand-mark" src="images/logo.jpg" alt="">
+        <span class="brand-name">Universal Divyang Seva<br>Welfare Society</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">Who we are</a>
+        <a href="#programs">Our work</a>
+        <a href="#involved">Get involved</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="button" href="#involved">Join our community <span aria-hidden="true">→</span></a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="photo-slider" id="photoSlider" aria-label="Community photo highlights">
+      <figure class="slider-slide">
+        <img src="images/sarbjeet.jpeg" alt="Inclusion starts with us: a society member working at a computer, surrounded by disability inclusion symbols" fetchpriority="high">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/10.jpg" alt="A community member using an adaptive tricycle with a companion">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/11.jpg" alt="Community members gathered for an outdoor meeting">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/13.jpg" alt="People with disabilities and community members meeting outdoors">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/14.jpg" alt="Community members gathered together outdoors">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/16.jpg" alt="Community members and wheelchair users at an indoor event">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/18.jpg" alt="People using mobility aids at an inclusion event">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/20.jpg" alt="Community members with wheelchairs and adaptive tricycles">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/52.jpg" alt="Community members taking part in a mobility support program">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/588.jpg" alt="People with mobility disabilities gathered with their community">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/2545.jpg" alt="Community members and people using mobility aids gathered indoors">
+      </figure>
+      <figure class="slider-slide" hidden>
+        <img src="images/2777.jpg" alt="Community members meeting together in an accessible space">
+      </figure>
+      <div class="slider-controls" aria-label="Photo slider controls">
+        <button id="sliderPrevious" type="button" aria-label="Previous photo">←</button>
+        <span class="slider-status" id="sliderStatus" aria-live="polite">1 / 12</span>
+        <button id="sliderNext" type="button" aria-label="Next photo">→</button>
+      </div>
+    </section>
+
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-inner wrap">
+        <div class="hero-content">
+          <p class="eyebrow">Together, we make room for everyone</p>
+          <h1 id="heroTitle">A world where <em>every person</em> is able.</h1>
+          <p class="hero-copy">Universal Divyang Seva Welfare Society works alongside persons with disabilities, families, and communities for a more inclusive and accessible future.</p>
+          <div class="hero-actions">
+            <a class="button" href="#programs">Explore our work <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#contact">Request support</a>
+          </div>
+          <div class="hero-note"><span aria-hidden="true">✓</span> Led by dignity. Built on equal opportunity.</div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-photo" src="images/1456.jpg" alt="Community members and representatives gathered together outdoors">
+          <div class="hero-stamp" aria-label="Access, opportunity, belonging">
+            <strong>Access.<br>Opportunity.</strong><span>Belonging.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="welcome-strip">
+      <div class="welcome-inner wrap">
+        <p>Different abilities. Equal rights. One community.</p>
+        <span>Building a more accessible tomorrow, together.</span>
+      </div>
+    </div>
+
+    <section class="section stories" aria-labelledby="storiesTitle">
+      <div class="wrap">
+        <div class="stories-head">
+          <div class="section-head">
+            <p class="eyebrow">Inclusion in everyday life</p>
+            <h2 id="storiesTitle">Different ways to move, communicate, and belong.</h2>
+          </div>
+          <p class="stories-head-note">Disability is part of human diversity. We support access and participation shaped by each person’s choices.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-card">
+            <img class="story-photo" src="images/gh.jpg" alt="People with mobility disabilities using adaptive tricycles">
+            <div class="story-body">
+              <p class="story-tag">Mobility &amp; access</p>
+              <span class="story-icon" aria-label="Wheelchair access icon">
+                <svg viewBox="0 0 24 24" role="img" aria-labelledby="wheelchairTitle"><title id="wheelchairTitle">Wheelchair access</title><circle cx="10" cy="4" r="2"></circle><path d="M10 8v5h5l3 5M8 11l-2 7h8"></path><circle cx="10" cy="18" r="4"></circle><path d="M14 13h3"></path></svg>
+              </span>
+              <h3>Locomotor disability &amp; mobility</h3>
+              <p>Promoting accessible routes, inclusive facilities, assistive mobility, and the freedom to participate on one’s own terms.</p>
+            </div>
+          </article>
+          <article class="story-card">
+            <img class="story-photo" src="images/75.jpg" alt="A community support desk helping visitors with information">
+            <div class="story-body">
+              <p class="story-tag">Information &amp; learning</p>
+              <span class="story-icon" aria-label="Accessible information icon">
+                <svg viewBox="0 0 24 24" role="img" aria-labelledby="accessTitle"><title id="accessTitle">Accessible information</title><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22zM21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"></path><path d="M6 7h3M6 10h3M15 7h3M15 10h3"></path></svg>
+              </span>
+              <h3>Inclusive learning</h3>
+              <p>Encouraging information and learning experiences that welcome different ways of seeing, reading, and understanding.</p>
+            </div>
+          </article>
+          <article class="story-card">
+            <img class="story-photo" src="images/dfgg.jpg" alt="Community members gathered together at an outdoor meeting">
+            <div class="story-body">
+              <p class="story-tag">Communication &amp; community</p>
+              <span class="story-icon" aria-label="Communication access icon">
+                <svg viewBox="0 0 24 24" role="img" aria-labelledby="communicationTitle"><title id="communicationTitle">Communication access</title><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"></path><path d="M8 11h.01M12 11h.01M16 11h.01"></path></svg>
+              </span>
+              <h3>Communication &amp; belonging</h3>
+              <p>Supporting respectful communication, connection, and community participation for people with different needs.</p>
+            </div>
+          </article>
+          <article class="story-card">
+            <img class="story-photo" src="images/4552.jpg" alt="Society members and community guests gathered at an event">
+            <div class="story-body">
+              <p class="story-tag">Community outreach</p>
+              <h3>Working together locally</h3>
+              <p>Community gatherings create space to share experiences, listen, and build connections.</p>
+            </div>
+          </article>
+          <article class="story-card">
+            <img class="story-photo" src="images/sa45.jpg" alt="Community representatives meeting and sharing information">
+            <div class="story-body">
+              <p class="story-tag">Listening &amp; support</p>
+              <h3>People at the centre</h3>
+              <p>Meaningful support starts by listening to people, families, and local communities.</p>
+            </div>
+          </article>
+          <article class="story-card">
+            <img class="story-photo" src="images/985566.jpg" alt="Wheelchair users gathered together in an accessible community space">
+            <div class="story-body">
+              <p class="story-tag">Access &amp; participation</p>
+              <h3>Making room to participate</h3>
+              <p>Accessible places and inclusive opportunities help everyone take part in community life.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="programs" aria-labelledby="programTitle">
+      <div class="section-head">
+        <p class="eyebrow">What we work toward</p>
+        <h2 id="programTitle">Support for fuller, more independent lives.</h2>
+        <p>We bring people and communities together to create practical pathways to participation, opportunity, and belonging.</p>
+      </div>
+      <div class="program-grid">
+        <article class="program-card">
+          <span class="program-icon" aria-hidden="true">◎</span>
+          <h3>Access &amp; inclusion</h3>
+          <p>Encouraging accessible spaces, inclusive services, and communities where everyone can participate.</p>
+          <a href="#contact">Learn how to get support&nbsp; →</a>
+        </article>
+        <article class="program-card">
+          <span class="program-icon" aria-hidden="true">↗</span>
+          <h3>Learning &amp; skills</h3>
+          <p>Promoting opportunities to learn, build confidence, and develop skills for everyday life and work.</p>
+          <a href="#contact">Ask about opportunities&nbsp; →</a>
+        </article>
+        <article class="program-card">
+          <span class="program-icon" aria-hidden="true">♡</span>
+          <h3>Family &amp; community</h3>
+          <p>Connecting people with peer support, helpful information, and a community that listens and cares.</p>
+          <a href="#contact">Connect with our team&nbsp; →</a>
+        </article>
+        <article class="program-card">
+          <span class="program-icon" aria-hidden="true">✳</span>
+          <h3>Health &amp; wellbeing</h3>
+          <p>Supporting awareness, wellbeing, and connections to services that respect each person’s choices.</p>
+          <a href="#contact">Talk to us&nbsp; →</a>
+        </article>
+        <article class="program-card">
+          <span class="program-icon" aria-hidden="true">⌂</span>
+          <h3>Rights &amp; advocacy</h3>
+          <p>Building awareness of disability rights and championing equal voice, access, and opportunity.</p>
+          <a href="#contact">Start a conversation&nbsp; →</a>
+        </article>
+        <article class="program-card">
+          <span class="program-icon" aria-hidden="true">✦</span>
+          <h3>Ways to participate</h3>
+          <p>Find ways to contribute your time, ideas, experience, or resources to a more inclusive society.</p>
+          <a href="#involved">See how to take part&nbsp; →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="about-inner wrap">
+        <div class="about-visual">
+          <img class="about-photo" src="images/56.jpg" alt="Society members with mobility disabilities gathered at a community event">
+          <div class="about-label">Nothing about us, without us.</div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">A society shaped by its people</p>
+          <h2 id="aboutTitle">Belonging is something we build together.</h2>
+          <p>Universal Divyang Seva Welfare Society is committed to a society where persons with disabilities are respected as equal participants, leaders, and decision-makers.</p>
+          <p>We listen to people and families, work with local communities, and encourage practical change. Our approach starts with each person’s strengths, choices, and right to live with dignity.</p>
+          <ul class="values">
+            <li>Listen first</li>
+            <li>Respect every choice</li>
+            <li>Make access matter</li>
+            <li>Grow opportunity</li>
+          </ul>
+          <a class="button button-outline" href="#contact">Get to know us&nbsp; →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section impact" aria-labelledby="impactTitle">
+      <div class="impact-inner wrap">
+        <div>
+          <p class="eyebrow" style="color:var(--lime)">Our vision</p>
+          <h2 id="impactTitle">A community that leaves no one on the sidelines.</h2>
+          <p>We believe lasting change comes from listening, removing barriers, and making sure persons with disabilities have a meaningful voice in the decisions that affect them.</p>
+        </div>
+        <div class="impact-values" aria-label="Our guiding principles">
+          <div class="impact-value"><strong>Access</strong><span>Spaces and services everyone can use</span></div>
+          <div class="impact-value"><strong>Choice</strong><span>People shape their own lives</span></div>
+          <div class="impact-value"><strong>Opportunity</strong><span>Room to learn, work, and thrive</span></div>
+          <div class="impact-value"><strong>Belonging</strong><span>Every voice is part of the community</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section get-involved" id="involved" aria-labelledby="involvedTitle">
+      <div class="section-head wrap">
+        <p class="eyebrow">There is a place for you here</p>
+        <h2 id="involvedTitle">Be part of a more inclusive world.</h2>
+        <p>Lasting progress takes all of us. Bring your time, your skills, or simply your willingness to listen and learn.</p>
+      </div>
+      <div class="involved-grid wrap">
+        <article class="involved-card">
+          <h3>Volunteer with us</h3>
+          <p>Share your skills and time in ways that support accessibility, learning, and community connection.</p>
+          <a class="button button-outline" href="#contact">Start volunteering&nbsp; →</a>
+        </article>
+        <article class="involved-card">
+          <h3>Partner for change</h3>
+          <p>Work together with us to make your organization, service, or neighborhood more inclusive.</p>
+          <a class="button button-outline" href="#contact">Explore partnership&nbsp; →</a>
+        </article>
+        <article class="involved-card">
+          <h3>Support our work</h3>
+          <p>Ask us about meaningful ways to contribute resources and help strengthen community-led efforts.</p>
+          <a class="button button-outline" href="#contact">Talk about giving&nbsp; →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-inner wrap">
+        <div class="contact-copy">
+          <p class="eyebrow">We’re ready to listen</p>
+          <h2 id="contactTitle">Let’s make a connection.</h2>
+          <p>Looking for support, want to volunteer, or have an idea for working together? Send us a message and tell us what you need.</p>
+          <div class="contact-detail"><strong>Get in touch</strong><span>Use the contact form and our team can follow up.</span></div>
+          <div class="contact-detail"><strong>Our community</strong><span>Persons with disabilities, families, allies, and partners are welcome.</span></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="form-row">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="form-row">
+            <label for="reason">How can we help?</label>
+            <select id="reason" name="reason" required>
+              <option value="">Choose one</option>
+              <option>Requesting support</option>
+              <option>Volunteering</option>
+              <option>Partnership</option>
+              <option>Supporting the society</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="button" type="submit">Prepare message&nbsp; →</button>
+          <p class="form-note">This demo form does not send or store information. Connect it to the society’s preferred contact service before publishing.</p>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div>
+          <a class="brand footer-brand" href="#home">
+            <img class="brand-mark" src="images/logo.jpg" alt="">
+            <span class="brand-name">Universal Divyang Seva<br>Welfare Society</span>
+          </a>
+          <p class="footer-copy">Working together for dignity, access, equal opportunity, and belonging.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#about">Who we are</a><a href="#programs">Our work</a><a href="#involved">Get involved</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">© <span id="year"></span> Universal Divyang Seva Welfare Society. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    const slides = Array.from(document.querySelectorAll(".slider-slide"));
+    const sliderStatus = document.getElementById("sliderStatus");
+    let activeSlide = 0;
+
+    function showSlide(index) {
+      activeSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.hidden = slideIndex !== activeSlide;
+      });
+      sliderStatus.textContent = `${activeSlide + 1} / ${slides.length}`;
+    }
+
+    document.getElementById("sliderPrevious").addEventListener("click", () => {
+      showSlide(activeSlide - 1);
+    });
+
+    document.getElementById("sliderNext").addEventListener("click", () => {
+      showSlide(activeSlide + 1);
+    });
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+        menuButton.textContent = "☰";
+      }
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("formStatus").textContent =
+        "Thank you for reaching out. This demo does not transmit messages; please connect a contact service before using it live.";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
